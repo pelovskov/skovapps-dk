@@ -27,9 +27,23 @@
     color-scheme: light dark;
 }
 
-/* Mørk tilstand følger computerens/telefonens indstilling (Vinters d-farver) */
+/* Mørk tilstand (Vinters d-farver): følger computerens/telefonens indstilling,
+   indtil den besøgende selv vælger med knappen i toppen (data-tema="lys" eller "moerk"). */
+:root[data-tema=lys] { color-scheme: light; }
+:root[data-tema=moerk] {
+    color-scheme: dark;
+    --papir: #10161C;
+    --flade: #18212A;
+    --blaek: #EAF0F5;
+    --broed: #D7E0E8;
+    --daempet: #9DAAB6;
+    --linje: #2C3946;
+    --citat: #B8C5D1;
+    --link: #9CC2E5;
+    --projekter: #0B1015;
+}
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-tema=lys]) {
         --papir: #10161C;
         --flade: #18212A;
         --blaek: #EAF0F5;
@@ -41,6 +55,9 @@
         --projekter: #0B1015;
     }
 }
+
+/* Skriftstørrelse: --fs sættes af knapperne -A / +A (0,85–1,7). Alt er i rem, så hele siden skalerer. */
+html { font-size: calc(100% * var(--fs, 1)); }
 
 * { box-sizing: border-box; }
 
@@ -64,7 +81,7 @@ a { color: var(--link); }
 /* ---------- Navigation ---------- */
 .nav {
     position: sticky; top: 0; z-index: 50;
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.5rem;
     padding: 1.1rem 1.5rem;
     background: var(--flade);
     border-bottom: 3px solid var(--primaer);
@@ -78,13 +95,39 @@ a { color: var(--link); }
 .logo-tekst { font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; }
 .logo-tekst span { color: var(--link); }
 
-.menu { display: flex; gap: 2rem; }
+.menu { display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
 .menu button {
     font-weight: 600; font-size: .95rem; letter-spacing: .02em; color: var(--broed); transition: color .2s;
     padding: .25rem 0; border-bottom: 2px solid transparent;
 }
 .menu button:hover { color: var(--link); border-bottom-color: currentColor; }
 .burger { display: none; padding: .5rem; color: var(--blaek); }
+.nav-hoejre { display: flex; align-items: center; gap: 1.5rem; }
+
+/* Læsehjælp: skriftstørrelse og lys/mørk (som i byggerne) */
+.vaerktoej { display: flex; align-items: center; gap: .25rem; }
+.vaerktoej button {
+    min-width: 2.6rem; height: 2.6rem; padding: 0 .55rem; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem; color: var(--blaek); border: 1px solid var(--linje);
+    transition: background .2s, border-color .2s;
+}
+.vaerktoej button:hover { background: var(--papir); border-color: var(--primaer); }
+.vaerktoej button.lille-a { font-size: .85rem; }
+.vaerktoej svg { width: 1.25rem; height: 1.25rem; }
+@media (max-width: 767px) {
+    .nav { padding: .8rem 1rem; gap: .5rem; flex-wrap: nowrap; }
+    .nav-hoejre { gap: .25rem; }
+    .vaerktoej { gap: .2rem; }
+    .vaerktoej button { min-width: 2.3rem; height: 2.3rem; padding: 0 .3rem; font-size: .9rem; }
+    .vaerktoej button.lille-a { font-size: .75rem; }
+    .burger { padding: .25rem; }
+    .burger svg { width: 28px; height: 28px; }
+}
+@media (max-width: 420px) {
+    .logo-tekst { font-size: 1.2rem; }
+    .logo-maerke { width: 1.8rem; height: 1.8rem; font-size: 1rem; }
+}
 
 #mobilmenu {
     display: none; position: fixed; inset: 0; z-index: 2000;
@@ -96,7 +139,7 @@ a { color: var(--link); }
 #mobilmenu button:hover { color: var(--is); }
 #mobilmenu .luk-mobil { position: absolute; top: 2rem; right: 2rem; font-size: 1.8rem; }
 
-@media (max-width: 767px) {
+@media (max-width: 960px) {
     .menu { display: none; }
     .burger { display: block; }
 }
@@ -137,7 +180,8 @@ main { max-width: 80rem; margin: 0 auto; padding: 4rem 1.5rem; }
     background: color-mix(in srgb, var(--farve) 14%, var(--flade));
     transition: all .3s;
 }
-@media (prefers-color-scheme: dark) { .emne-ikon { color: var(--is); } }
+:root[data-tema=moerk] .emne-ikon { color: var(--is); }
+@media (prefers-color-scheme: dark) { :root:not([data-tema=lys]) .emne-ikon { color: var(--is); } }
 .emne:hover .emne-ikon { background: var(--farve); color: #fff; }
 .emne h3 { margin: 0 0 .75rem; font-size: 1.5rem; }
 .emne p { margin: 0 0 1.75rem; color: var(--daempet); line-height: 1.6; flex: 1; }
