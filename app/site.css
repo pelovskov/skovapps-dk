@@ -1,0 +1,313 @@
+/*
+ * skovapps.dk – stylesheet til forsiden.
+ * Farverne er paletten "Vinter" fra byggerne (clcode/fri). De kan ændres i site.json (se site.js).
+ * Skrifterne er de samme som i byggerne: Georgia til overskrifter, systemets skrift til brødtekst.
+ * Ingen eksterne skrifttyper eller biblioteker.
+ */
+:root {
+    --primaer: #2F5D8A;        /* Vinter: accent */
+    --primaer-moerk: #244A6E;  /* Vinter: accentDark */
+    --is: #BFD7EA;             /* Vinter: lys isblå */
+    --moerk: #14202B;          /* Vinter: ink */
+    --info: #244A6E;           /* tekstsider */
+    --medie: #2F5D8A;          /* Lyd & Galleri */
+    --projekter: #14202B;      /* baggrund bag projekterne */
+
+    --papir: #EEF2F6;
+    --flade: #FFFFFF;
+    --blaek: #14202B;
+    --broed: #25323D;
+    --daempet: #5A6772;
+    --linje: #D6DEE6;
+    --citat: #3C4A56;
+    --link: var(--primaer);
+
+    --serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color-scheme: light dark;
+}
+
+/* Mørk tilstand følger computerens/telefonens indstilling (Vinters d-farver) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --papir: #10161C;
+        --flade: #18212A;
+        --blaek: #EAF0F5;
+        --broed: #D7E0E8;
+        --daempet: #9DAAB6;
+        --linje: #2C3946;
+        --citat: #B8C5D1;
+        --link: #9CC2E5;
+        --projekter: #0B1015;
+    }
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--papir);
+    color: var(--broed);
+    overflow-x: hidden;
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4, .brand { font-family: var(--serif); color: var(--blaek); }
+
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+a { color: var(--link); }
+
+:focus-visible { outline: 3px solid var(--primaer); outline-offset: 2px; }
+
+/* ---------- Navigation ---------- */
+.nav {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 1.5rem;
+    background: var(--flade);
+    border-bottom: 3px solid var(--primaer);
+}
+.logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--blaek); }
+.logo-maerke {
+    width: 2.1rem; height: 2.1rem; border-radius: 6px;
+    background: var(--primaer); color: #fff; font-family: var(--serif); font-weight: 700; font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+}
+.logo-tekst { font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; }
+.logo-tekst span { color: var(--link); }
+
+.menu { display: flex; gap: 2rem; }
+.menu button {
+    font-weight: 600; font-size: .95rem; letter-spacing: .02em; color: var(--broed); transition: color .2s;
+    padding: .25rem 0; border-bottom: 2px solid transparent;
+}
+.menu button:hover { color: var(--link); border-bottom-color: currentColor; }
+.burger { display: none; padding: .5rem; color: var(--blaek); }
+
+#mobilmenu {
+    display: none; position: fixed; inset: 0; z-index: 2000;
+    background: var(--moerk); color: #fff;
+    flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+}
+#mobilmenu.aaben { display: flex; }
+#mobilmenu button { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; }
+#mobilmenu button:hover { color: var(--is); }
+#mobilmenu .luk-mobil { position: absolute; top: 2rem; right: 2rem; font-size: 1.8rem; }
+
+@media (max-width: 767px) {
+    .menu { display: none; }
+    .burger { display: block; }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    min-height: 52vh; padding: 3rem 1.5rem;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; color: #fff;
+    background-color: var(--primaer-moerk);
+    background-image: linear-gradient(135deg, var(--primaer-moerk), var(--moerk));
+    background-size: cover; background-position: center;
+}
+.hero h1 {
+    margin: 0 0 1rem; color: #fff;
+    font-size: clamp(2.5rem, 7vw, 4.4rem); line-height: 1.05; letter-spacing: -.01em;
+}
+.hero .fremhaevet { color: var(--is); }
+.hero p { margin: 0; max-width: 42rem; font-size: clamp(1.15rem, 2.4vw, 1.45rem); opacity: .92; }
+
+/* ---------- Emnekort ---------- */
+main { max-width: 80rem; margin: 0 auto; padding: 4rem 1.5rem; }
+
+.emner { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; }
+
+.emne {
+    --farve: var(--primaer);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 2.25rem; background: var(--flade);
+    border: 2px solid var(--linje); border-radius: 18px;
+    cursor: pointer; transition: all .3s cubic-bezier(.4, 0, .2, 1);
+}
+.emne:hover { border-color: var(--farve); transform: translateY(-4px); box-shadow: 0 15px 30px rgba(20, 32, 43, .1); }
+.emne-ikon {
+    width: 4.5rem; height: 4.5rem; margin-bottom: 1.5rem; border-radius: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--farve);
+    background: color-mix(in srgb, var(--farve) 14%, var(--flade));
+    transition: all .3s;
+}
+@media (prefers-color-scheme: dark) { .emne-ikon { color: var(--is); } }
+.emne:hover .emne-ikon { background: var(--farve); color: #fff; }
+.emne h3 { margin: 0 0 .75rem; font-size: 1.5rem; }
+.emne p { margin: 0 0 1.75rem; color: var(--daempet); line-height: 1.6; flex: 1; }
+.knap {
+    display: inline-block; width: 100%; padding: .75rem 1.5rem; border-radius: 999px;
+    background: var(--farve, var(--primaer)); color: #fff; font-weight: 700; text-align: center;
+    transition: transform .2s, filter .2s;
+}
+.emne:hover .knap { transform: scale(1.03); filter: brightness(.95); }
+
+/* ---------- Projekter ---------- */
+.projekter-sektion {
+    position: relative; overflow: hidden; scroll-margin-top: 5rem;
+    margin-top: 5rem; padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 4.5rem);
+    background: var(--projekter); color: #fff; border-radius: 36px;
+    box-shadow: 0 25px 50px -12px rgba(20, 32, 43, .3);
+}
+.projekter-sektion > h2 {
+    position: relative; z-index: 1; color: #fff;
+    margin: 0 0 .75rem; text-align: center; font-size: clamp(1.9rem, 4vw, 2.8rem);
+}
+.projekter-intro {
+    position: relative; z-index: 1;
+    max-width: 40rem; margin: 0 auto 2.5rem; text-align: center; color: #C9D6E2; font-size: 1.1rem;
+}
+.projekter-intro p { margin: 0 0 .5rem; }
+.projekter-intro a { color: var(--is); }
+
+.fliser {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; align-items: start;
+    max-width: 60rem; margin: 0 auto;
+}
+@media (max-width: 767px) { .fliser { grid-template-columns: 1fr; } }
+
+.flise {
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 1.1rem; overflow: hidden;
+    transition: background .25s, border-color .25s, box-shadow .25s;
+}
+.flise:hover { background: rgba(255, 255, 255, .1); border-color: var(--is); }
+.flise.aaben {
+    background: var(--flade); color: var(--broed); border-color: var(--flade);
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, .45); cursor: pointer;
+}
+
+.flise-top {
+    display: flex; align-items: center; gap: 1rem; width: 100%;
+    padding: 1.25rem 1.4rem; text-align: left;
+}
+.flise-titel { flex: 1; min-width: 0; }
+.flise-titel h3 { margin: 0; color: inherit; font-size: 1.3rem; line-height: 1.25; }
+.flise-titel small { display: block; margin-top: .25rem; font-size: .9rem; opacity: .75; }
+.flise.aaben .flise-titel h3 { color: var(--blaek); }
+.plus {
+    flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; line-height: 1; font-weight: 400;
+    color: var(--is); background: color-mix(in srgb, var(--is) 18%, transparent);
+    transition: transform .3s, background .2s, color .2s;
+}
+.flise-top:hover .plus { background: var(--is); color: var(--moerk); }
+.flise.aaben .plus { transform: rotate(45deg); background: var(--primaer); color: #fff; }
+
+/* Udfoldning: grid-rækken går fra 0fr til 1fr, så højden animeres blødt */
+.flise-fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+.flise.aaben .flise-fold { grid-template-rows: 1fr; }
+.flise-fold > a { overflow: hidden; min-height: 0; }
+
+.flise-link { display: block; color: inherit; text-decoration: none; }
+.flise-indhold { padding: 0 1.4rem 1.4rem; }
+.flise-billede {
+    display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+    border-radius: .75rem; margin-bottom: 1rem; background: var(--papir);
+}
+.flise-tekst { color: var(--broed); line-height: 1.65; }
+.flise-tekst p { margin: 0 0 .75rem; }
+.flise-tekst ul, .flise-tekst ol { margin: 0 0 .75rem 1.25rem; padding: 0; }
+.flise-tekst h1, .flise-tekst h2, .flise-tekst h3 { font-size: 1.1rem; margin: .75rem 0 .4rem; }
+.flise-tekst blockquote { margin: .75rem 0; padding: .6rem 1rem; border-left: 4px solid var(--primaer); background: var(--papir); border-radius: .5rem; }
+.flise-tekst blockquote p:last-child { margin: 0; }
+.flise-tekst img { max-width: 100%; border-radius: .5rem; }
+.flise-tekst .ikke-link { text-decoration: underline; text-decoration-style: dotted; }
+.flise-gaa {
+    display: inline-flex; align-items: center; gap: .5rem; margin-top: .5rem;
+    padding: .7rem 1.4rem; min-height: 48px; border-radius: 999px;
+    background: var(--primaer); color: #fff; font-weight: 700;
+    transition: background .2s, transform .2s;
+}
+.flise.aaben:hover .flise-gaa { background: var(--primaer-moerk); transform: translateX(3px); }
+
+.glow { position: absolute; width: 22rem; height: 22rem; border-radius: 50%; filter: blur(100px); opacity: .18; pointer-events: none; }
+.glow.a { top: -7rem; right: -7rem; background: var(--primaer); }
+.glow.b { bottom: -7rem; left: -7rem; background: var(--is); opacity: .12; }
+
+@media (prefers-reduced-motion: reduce) {
+    .flise-fold, .plus, .emne, .flise-gaa { transition: none; }
+}
+
+/* ---------- Modaler ---------- */
+.modal {
+    display: none; position: fixed; inset: 0; z-index: 1000; padding: 20px;
+    background: rgba(16, 22, 28, .85); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center;
+}
+.modal.aaben { display: flex; }
+.modal-boks {
+    width: 100%; max-width: 1100px; max-height: 90vh;
+    display: flex; flex-direction: column; overflow: hidden;
+    background: var(--flade); border-radius: 28px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .5);
+}
+.modal-boks.hoej { height: 85vh; }
+.modal-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 18px 32px; background: var(--top, var(--moerk)); color: #fff;
+}
+.modal-top h2 { margin: 0; color: #fff; font-size: 1.3rem; }
+.luk {
+    flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    background: rgba(255, 255, 255, .12); color: #fff; transition: background .2s;
+}
+.luk:hover { background: rgba(255, 255, 255, .28); }
+.modal-krop { flex: 1; overflow-y: auto; padding: clamp(1.5rem, 4vw, 3rem); }
+.modal-krop.graa { background: var(--papir); }
+.modal iframe { flex: 1; width: 100%; height: 100%; border: 0; background: #fff; }
+
+@media (max-width: 767px) {
+    .modal { padding: 0; }
+    /* 100% af det synlige vindue – 100vh ville række ind bag mobilbrowserens adresselinje */
+    .modal-boks, .modal-boks.hoej { height: 100%; max-height: none; border-radius: 0; }
+    .modal-top { padding: 10px 16px; }
+    .modal-top h2 { font-size: 1.05rem; }
+}
+
+/* Tekstsider (Om, Kontakt m.fl.) */
+.tekst { max-width: 46rem; margin: 0 auto; line-height: 1.75; font-size: 1.1rem; color: var(--broed); }
+.tekst h1, .tekst h2 { font-size: 1.8rem; margin: 0 0 1.25rem; }
+.tekst h3 { margin: 2rem 0 .75rem; }
+.tekst h4 { margin: 1.5rem 0 .5rem; }
+.tekst p { margin: 0 0 1.25rem; }
+.tekst ul, .tekst ol { margin: 0 0 1.25rem 1.5rem; padding: 0; }
+.tekst img { max-width: 100%; border-radius: 12px; }
+.tekst blockquote {
+    margin: 1.5rem 0; padding: 1rem 1.5rem; background: var(--papir); color: var(--citat);
+    border-left: 4px solid var(--primaer); border-radius: 1rem;
+}
+.tekst blockquote p:last-child { margin-bottom: 0; }
+.tekst hr { border: 0; border-top: 1px solid var(--linje); margin: 1.5rem 0; }
+.tekst code { background: var(--papir); padding: .1rem .35rem; border-radius: 4px; font-size: .9em; }
+
+/* Medie-valg (galleri, lyd m.m.) */
+.medie-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; max-width: 56rem; margin: 0 auto; }
+.medie {
+    --farve: var(--medie);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 2.25rem; background: var(--flade); color: var(--broed); text-decoration: none; cursor: pointer;
+    border: 2px solid var(--linje); border-radius: 1.5rem; transition: border-color .2s;
+}
+.medie:hover { border-color: var(--farve); }
+.medie .emne-ikon { width: 4rem; height: 4rem; margin-bottom: 1.25rem; }
+.medie:hover .emne-ikon { background: var(--farve); color: #fff; }
+.medie h4 { margin: 0 0 .75rem; font-size: 1.3rem; }
+.medie p { margin: 0 0 1.75rem; color: var(--daempet); font-size: .95rem; line-height: 1.6; flex: 1; }
+.medie .knap { width: auto; padding: .7rem 1.8rem; font-size: .9rem; }
+
+/* ---------- Footer ---------- */
+footer { padding: 3.5rem 1.5rem; border-top: 1px solid var(--linje); background: var(--flade); text-align: center; color: var(--daempet); font-size: .9rem; }
+footer .f1 { margin: 0 0 .5rem; font-family: var(--serif); font-weight: 700; font-size: 1.05rem; color: var(--blaek); }
+footer .f2 { margin: 0; font-style: italic; }
+
+.fejl { max-width: 40rem; margin: 4rem auto; padding: 2rem; background: #fff3f3; border: 2px solid #f5c2c2; border-radius: 1rem; color: #8a1f1f; }
