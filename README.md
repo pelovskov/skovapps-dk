@@ -3,7 +3,10 @@
 En simpel, statisk hjemmeside til skovapps.dk: forside med topbillede, 4–8 projekter, Lyd & Galleri og tekstsider (Om mig, Kontakt).
 Ingen PHP, ingen database, ingen eksterne skrifttyper. Alt indhold ligger i **`site.json`** og rettes på redigeringssiden.
 
-Bygget på guiderne fra `pelovskov/mguide` (uden kortet). Farverne er paletten **Vinter** fra byggerne i `pelovskov/clcode` (den frie udgave), og mørk tilstand følger den besøgendes egen indstilling.
+Bygget på guiderne fra `pelovskov/mguide` (uden kortet). Farverne er paletten **Vinter** fra byggerne i `pelovskov/clcode` (den frie udgave).
+
+**Læsehjælp som i byggerne:** Øverst til højre er der knapperne **-A** / **+A** (skriftstørrelse 0,85–1,7 i trin af 0,1) og en måne/sol til lys og mørk baggrund.
+Uden et valg følger siden computerens eller telefonens indstilling. Den besøgendes valg huskes i browseren.
 
 ## Mappestruktur
 

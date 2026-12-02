@@ -32,6 +32,8 @@
         video: '<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>',
         link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
         burger: '<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>',
+        maane: '<path d="M20.4 15.4A8.6 8.6 0 0 1 8.6 3.6a8.6 8.6 0 1 0 11.8 11.8z"/>',
+        sol: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/>',
         pil: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>'
     };
 
@@ -70,6 +72,55 @@
         if (u.origin !== location.origin || u.searchParams.has('hjem')) return url;
         u.searchParams.set('hjem', location.origin + location.pathname + '#projekter');
         return u.href;
+    }
+
+    // ---------- Læsehjælp: skriftstørrelse og lys/mørk ----------
+    // Som i byggerne (afsnit 5.5): -A/+A i trin af 0,1 mellem 0,85 og 1,7, og en knap til lys/mørk.
+    // Valget huskes i browseren, så det gælder næste gang og på alle sider af sitet.
+    const huskes = {
+        hent: k => { try { return localStorage.getItem('skovapps-' + k); } catch (e) { return null; } },
+        gem: (k, v) => { try { v == null ? localStorage.removeItem('skovapps-' + k) : localStorage.setItem('skovapps-' + k, v); } catch (e) { } }
+    };
+    let fs = Math.min(1.7, Math.max(0.85, parseFloat(huskes.hent('fs')) || 1));
+    function saetFs(v) {
+        fs = Math.round(Math.min(1.7, Math.max(0.85, v)) * 100) / 100;
+        document.documentElement.style.setProperty('--fs', fs);
+        huskes.gem('fs', fs === 1 ? null : fs);
+    }
+    const erMoerk = () => {
+        const t = document.documentElement.dataset.tema;
+        return t ? t === 'moerk' : matchMedia('(prefers-color-scheme: dark)').matches;
+    };
+    function saetTema(t) {
+        if (t === 'lys' || t === 'moerk') document.documentElement.dataset.tema = t;
+        else delete document.documentElement.dataset.tema;
+    }
+    saetFs(fs);
+    saetTema(huskes.hent('tema'));
+
+    function vaerktoej() {
+        const temaKnap = el('button', { type: 'button' });
+        const opdaterTemaKnap = () => {
+            const m = erMoerk();
+            temaKnap.innerHTML = svg(m ? 'sol' : 'maane', 20);
+            temaKnap.setAttribute('aria-label', m ? 'Skift til lys baggrund' : 'Skift til mørk baggrund');
+            temaKnap.title = temaKnap.getAttribute('aria-label');
+        };
+        temaKnap.addEventListener('click', () => {
+            const ny = erMoerk() ? 'lys' : 'moerk';
+            // Vælger man det samme som computerens indstilling, følger siden den igen
+            const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'moerk' : 'lys';
+            saetTema(ny);
+            huskes.gem('tema', ny === system ? null : ny);
+            opdaterTemaKnap();
+        });
+        matchMedia('(prefers-color-scheme: dark)').addEventListener('change', opdaterTemaKnap);
+        opdaterTemaKnap();
+        return el('div', { class: 'vaerktoej' }, [
+            el('button', { type: 'button', class: 'lille-a', text: '-A', 'aria-label': 'Mindre skrift', title: 'Mindre skrift', onclick: () => saetFs(fs - 0.1) }),
+            el('button', { type: 'button', text: '+A', 'aria-label': 'Større skrift', title: 'Større skrift', onclick: () => saetFs(fs + 0.1) }),
+            temaKnap
+        ]);
     }
 
     let G = null;          // indholdet af site.json
@@ -220,8 +271,11 @@
                     el('span', { text: G.logo?.fremhaevet || '' })
                 ])
             ]),
-            el('div', { class: 'menu' }, menuPunkter.map(p => menuKnap(p, false))),
-            el('button', { class: 'burger', 'aria-label': 'Åbn menu', html: svg('burger', 32), onclick: () => mobilmenu.classList.add('aaben') })
+            el('div', { class: 'nav-hoejre' }, [
+                el('div', { class: 'menu' }, menuPunkter.map(p => menuKnap(p, false))),
+                vaerktoej(),
+                el('button', { class: 'burger', 'aria-label': 'Åbn menu', html: svg('burger', 32), onclick: () => mobilmenu.classList.add('aaben') })
+            ])
         ]);
 
         // Hero
