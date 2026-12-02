@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>skovapps.dk – redigering</title>
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+
+<header class="top">
+    <div class="top-venstre">
+        <strong>skovapps.dk · redigering</strong>
+        <button id="hent" class="sek">Hent fra server</button>
+        <label class="sek filknap">Åbn site.json fra computer
+            <input id="fil" type="file" accept=".json,application/json" hidden>
+        </label>
+    </div>
+    <div class="top-hoejre">
+        <span id="status" aria-live="polite"></span>
+        <button id="vis">Forhåndsvis</button>
+        <button id="gem" class="primaer">Gem site.json</button>
+    </div>
+</header>
+
+<nav class="faner" id="faner" role="tablist"></nav>
+
+<main id="indhold">
+    <div class="tom">
+        <h2>Henter site.json …</h2>
+        <p>Redigeringssiden henter <code>site.json</code> fra mappen over denne. Virker det ikke
+           (fx når siden er åbnet direkte som fil), så tryk <em>Åbn site.json fra computer</em>.</p>
+        <p>Ændringer gemmes løbende som kladde i denne browser. Intet sendes til serveren:
+           når du er færdig, trykker du <em>Gem site.json</em> og uploader filen til webhotellet ved siden af <code>index.html</code>.</p>
+    </div>
+</main>
+
+<script src="markdown.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

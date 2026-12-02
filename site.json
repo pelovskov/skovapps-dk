@@ -1,0 +1,113 @@
+{
+    "navn": "skovapps",
+    "sideTitel": "skovapps.dk – projekter, lyd og billeder",
+    "beskrivelse": "Mine projekter med lokalhistorie, lydfortællinger, billeder og små webapps.",
+    "logo": {
+        "bogstav": "S",
+        "tekst": "skovapps",
+        "fremhaevet": ".dk"
+    },
+    "farver": {
+        "primaer": "#2F5D8A",
+        "primaerMoerk": "#244A6E",
+        "is": "#BFD7EA",
+        "moerk": "#14202B",
+        "info": "#244A6E",
+        "medier": "#2F5D8A",
+        "projekter": "#14202B"
+    },
+    "menu": [
+        { "tekst": "Projekter", "aabn": "projekter" },
+        { "tekst": "Lyd & Galleri", "aabn": "medier" },
+        { "tekst": "Om mig", "aabn": "om" },
+        { "tekst": "Kontakt", "aabn": "kontakt" }
+    ],
+    "hero": {
+        "billede": "",
+        "overskrift": "Historier, lyd",
+        "fremhaevet": "og billeder",
+        "tekst": "Her samler jeg mine projekter: guider, lydfortællinger, album og små apps til formidling."
+    },
+    "genvej": {
+        "titel": "Om mig",
+        "tekst": "Hvem står bag skovapps, og hvorfor laver jeg det her?",
+        "knap": "Læs mere",
+        "aabn": "om"
+    },
+    "projekter": {
+        "titel": "Projekter",
+        "tekst": "Et udvalg af det, jeg arbejder med. Klik på + for at læse mere.",
+        "knap": "Se projekterne",
+        "sektionsTitel": "Mine projekter",
+        "intro": "Klik på **+** for at læse mere – og klik på flisen for at se hele projektet.",
+        "punkter": [
+            {
+                "titel": "Lokalhistorier · fri udgave",
+                "undertitel": "Byggere til album, lyd og fortællinger",
+                "billede": "",
+                "beskrivelse": "Eksempeltekst – ret den i redigeringssiden.\n\nEn fri udgave af byggerne til enkeltpersoner, skoler og institutioner. Alt kører i browseren, og hver historie bliver til én fil, der kan læses om 20 år.",
+                "url": "projekter/lokalhistorier.html"
+            },
+            {
+                "titel": "Musicon Guiden",
+                "undertitel": "En guide til Roskildes kreative bydel",
+                "billede": "",
+                "beskrivelse": "Eksempeltekst – ret den i redigeringssiden.\n\nEn webguide med kort, fakta, billeder og lydfortællinger. Hele guiden ligger i én JSON-fil og rettes på en redigeringsside.",
+                "url": "projekter/musicon-guiden.html"
+            },
+            {
+                "titel": "Lydfortællinger",
+                "undertitel": "Lokale stemmer fortæller",
+                "billede": "",
+                "beskrivelse": "Eksempeltekst – ret den i redigeringssiden.\n\nOptaget med Feltoptageren, klippet i Lydlab og samlet som mediekort.",
+                "url": "projekter/lydfortaellinger.html"
+            },
+            {
+                "titel": "Fotosafari",
+                "undertitel": "Før og nu i billeder",
+                "billede": "",
+                "beskrivelse": "Eksempeltekst – ret den i redigeringssiden.\n\nGamle og nye billeder fra de samme steder, side om side.",
+                "url": "projekter/fotosafari.html"
+            }
+        ]
+    },
+    "medier": {
+        "titel": "Lyd & Galleri",
+        "tekst": "Billeder og lydfortællinger fra projekterne.",
+        "knap": "Gå på opdagelse",
+        "vinduesTitel": "Billeder & Lydfortællinger",
+        "links": [
+            {
+                "type": "galleri",
+                "titel": "Billedgalleri",
+                "tekst": "Se billederne i galleriet.",
+                "url": "https://sfbbilleder.eu/",
+                "nyFane": true
+            },
+            {
+                "type": "lyd",
+                "titel": "Lydfortællinger",
+                "tekst": "Hør historierne fortalt af dem, der var der.",
+                "knap": "Lyt her",
+                "url": "https://sfbbilleder.eu/",
+                "nyFane": true
+            }
+        ]
+    },
+    "sider": [
+        {
+            "id": "om",
+            "titel": "Om mig",
+            "indhold": "## Hvem står bag?\n\nEksempeltekst – ret den i redigeringssiden.\n\nJeg laver små værktøjer og sider til lokalhistorie og formidling: guider, album, lydfortællinger og præsentationer.\n\n- Alt er lavet til at virke uden login og uden reklamer\n- Filerne kan gemmes og læses mange år frem"
+        },
+        {
+            "id": "kontakt",
+            "titel": "Kontakt",
+            "indhold": "## Skriv til mig\n\nEksempeltekst – ret den i redigeringssiden.\n\nHar du spørgsmål til et af projekterne eller en idé til et nyt, hører jeg gerne fra dig.\n\n> Skriv din mailadresse her, fx som et link: [skriv@eksempel.dk](mailto:skriv@eksempel.dk)"
+        }
+    ],
+    "footer": {
+        "linje1": "skovapps.dk",
+        "linje2": "Lokalhistorie, lyd og billeder – lavet i hånden."
+    }
+}
